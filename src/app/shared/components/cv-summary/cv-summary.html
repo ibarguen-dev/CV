@@ -1,0 +1,29 @@
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h3 class="text-base font-semibold text-slate-900">Resumen profesional</h3>
+    @if (isComplete()) {
+      <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">
+        ✓ Completo
+      </span>
+    }
+  </div>
+
+  <textarea
+    rows="5"
+    [ngModel]="summary()"
+    (ngModelChange)="update($event)"
+    name="summary"
+    class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+    placeholder="Profesional con X años de experiencia en... especializado en..."
+  ></textarea>
+
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <app-ai-assistant
+      feature="improve-summary"
+      [request]="aiRequest()"
+      [originalText]="summary()"
+      buttonLabel="Mejorar resumen con IA"
+      (applied)="applySuggestion($event)"
+    />
+  </div>
+</div>

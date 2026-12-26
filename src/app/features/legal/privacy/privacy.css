@@ -1,0 +1,6 @@
+  :host {
+      display: block;
+    }
+    .prose h2 {
+      margin-top: 2rem;
+    }

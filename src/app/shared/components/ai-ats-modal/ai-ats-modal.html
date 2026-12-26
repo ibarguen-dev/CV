@@ -1,0 +1,153 @@
+@if (open()) {
+  <div
+    class="print-hide fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ai-ats-title"
+  >
+    <app-ui-card class="w-full max-w-2xl mx-4 shadow-2xl">
+      <h2 id="ai-ats-title" class="text-lg font-semibold text-slate-900 mb-1">
+        Análisis ATS
+      </h2>
+      <p class="text-sm text-slate-500 mb-4">
+        Evalúa tu hoja de vida como lo haría un sistema de seguimiento de candidatos. Todo se
+        procesa en tu dispositivo.
+      </p>
+
+      @if (error(); as msg) {
+        <div
+          class="mb-4 bg-red-50 border border-red-200 text-red-800 rounded-lg px-3 py-2 text-sm"
+          role="alert"
+        >
+          {{ msg }}
+        </div>
+      }
+
+      @if (!resumeText()) {
+        <div
+          class="mb-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-lg px-3 py-2 text-sm"
+        >
+          Tu hoja de vida está vacía. Rellena alguna sección antes de analizarla.
+        </div>
+      }
+
+      
+      <label class="block mb-4">
+        <span class="text-xs font-medium text-slate-600">Oferta de empleo (opcional)</span>
+        <textarea
+          rows="4"
+          [ngModel]="jobDescription()"
+          (ngModelChange)="jobDescription.set($event)"
+          name="jobDescription"
+          placeholder="Pega aquí la oferta de empleo (opcional). Si la omites, el análisis será genérico."
+          class="mt-1 w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+        ></textarea>
+      </label>
+
+      @if (busy()) {
+        <div class="flex items-center gap-2 text-sm text-slate-600 py-4">
+          <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle
+              class="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              stroke-width="4"
+            ></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          Analizando en tu dispositivo… puede tardar unos segundos.
+        </div>
+      } @else if (report(); as r) {
+        
+        <div class="grid grid-cols-3 gap-3 mb-5">
+          <div class="rounded-xl border px-3 py-3 text-center" [class]="scoreClass(r.overall)">
+            <div class="text-2xl font-bold leading-none tabular-nums">{{ r.overall }}</div>
+            <div class="text-[11px] font-medium mt-1">Global</div>
+          </div>
+          <div class="rounded-xl border px-3 py-3 text-center" [class]="scoreClass(r.formatScore)">
+            <div class="text-2xl font-bold leading-none tabular-nums">{{ r.formatScore }}</div>
+            <div class="text-[11px] font-medium mt-1">Formato</div>
+          </div>
+          <div class="rounded-xl border px-3 py-3 text-center" [class]="scoreClass(r.contentScore)">
+            <div class="text-2xl font-bold leading-none tabular-nums">{{ r.contentScore }}</div>
+            <div class="text-[11px] font-medium mt-1">Contenido</div>
+          </div>
+        </div>
+
+        
+        @if (r.keywords.length) {
+          <div class="mb-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">
+              Palabras clave encontradas
+            </h3>
+            <div class="flex flex-wrap gap-1.5">
+              @for (kw of r.keywords; track kw) {
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">
+                  {{ kw }}
+                </span>
+              }
+            </div>
+          </div>
+        }
+
+        @if (r.missingKeywords.length) {
+          <div class="mb-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">
+              Palabras clave faltantes
+            </h3>
+            <div class="flex flex-wrap gap-1.5">
+              @for (kw of r.missingKeywords; track kw) {
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700">
+                  {{ kw }}
+                </span>
+              }
+            </div>
+          </div>
+        }
+
+        
+        @if (r.suggestions.length) {
+          <div class="mb-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">
+              Sugerencias
+            </h3>
+            <ol class="space-y-1.5 list-decimal list-inside text-sm text-slate-700">
+              @for (s of r.suggestions; track s) {
+                <li>{{ s }}</li>
+              }
+            </ol>
+          </div>
+        }
+      }
+
+      
+      <div class="flex flex-wrap items-center justify-end gap-2 mt-5">
+        @if (report()) {
+          <app-ui-button variant="ghost" size="sm" (click)="copyReport()">
+            {{ copied() ? 'Copiado ✓' : 'Copiar informe' }}
+          </app-ui-button>
+          <app-ui-button variant="outline" size="sm" [disabled]="busy()" (click)="regenerate()">
+            Regenerar
+          </app-ui-button>
+        }
+        @if (!report()) {
+          <app-ui-button variant="outline" size="sm" [disabled]="busy()" (click)="close()">
+            Cancelar
+          </app-ui-button>
+          <app-ui-button
+            variant="primary"
+            size="sm"
+            [disabled]="busy() || !resumeText()"
+            (click)="analyze()"
+          >
+            Analizar
+          </app-ui-button>
+        } @else {
+          <app-ui-button variant="primary" size="sm" (click)="close()">Cerrar</app-ui-button>
+        }
+      </div>
+    </app-ui-card>
+  </div>
+}

@@ -1,0 +1,171 @@
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h3 class="text-base font-semibold text-slate-900">Referencias laborales</h3>
+    @if (isEnabled()) {
+      <div class="flex items-center gap-2">
+        @if (items().length > 0) {
+          <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">
+            ✓ {{ items().length }} agregada(s)
+          </span>
+        }
+        <button
+          type="button"
+          (click)="toggle()"
+          class="text-xs text-slate-400 hover:text-red-600 transition-colors"
+        >
+          Desactivar sección
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (!isEnabled()) {
+    
+    <div
+      class="flex flex-col items-center justify-center gap-3 py-6 px-4 bg-slate-50 border border-dashed border-slate-300 rounded-lg text-center"
+    >
+      <div
+        class="w-10 h-10 rounded-full bg-primary-50 flex items-center justify-center text-primary-600"
+        aria-hidden="true"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+          />
+        </svg>
+      </div>
+      <div>
+        <p class="text-sm font-medium text-slate-700">Sección opcional</p>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Muestra quién puede respaldar tu trabajo: un jefe, un colega o un profesor.
+        </p>
+      </div>
+      <button
+        type="button"
+        (click)="toggle()"
+        class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 4v16m8-8H4"
+          />
+        </svg>
+        Agregar referencias
+      </button>
+    </div>
+  } @else {
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <label class="flex flex-col gap-1 sm:col-span-2">
+        <span class="text-xs font-medium text-slate-600">Nombre</span>
+        <input
+          type="text"
+          [ngModel]="draft().name"
+          (ngModelChange)="update('name', $event)"
+          name="name"
+          placeholder="Ana Torres"
+          class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+        />
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-xs font-medium text-slate-600">Cargo</span>
+        <input
+          type="text"
+          [ngModel]="draft().position"
+          (ngModelChange)="update('position', $event)"
+          name="position"
+          placeholder="Directora de tecnología"
+          class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+        />
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-xs font-medium text-slate-600">Empresa</span>
+        <input
+          type="text"
+          [ngModel]="draft().company"
+          (ngModelChange)="update('company', $event)"
+          name="company"
+          placeholder="Acme S.A."
+          class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+        />
+      </label>
+      <label class="flex flex-col gap-1 sm:col-span-2">
+        <span class="text-xs font-medium text-slate-600">Relación</span>
+        <input
+          type="text"
+          [ngModel]="draft().relationship"
+          (ngModelChange)="update('relationship', $event)"
+          name="relationship"
+          placeholder="Jefe directo durante 3 años"
+          class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+        />
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-xs font-medium text-slate-600">Correo</span>
+        <input
+          type="email"
+          [ngModel]="draft().email"
+          (ngModelChange)="update('email', $event)"
+          name="email"
+          placeholder="ana.torres@acme.com"
+          class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+        />
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-xs font-medium text-slate-600">Teléfono</span>
+        <input
+          type="tel"
+          [ngModel]="draft().phone"
+          (ngModelChange)="update('phone', $event)"
+          name="phone"
+          placeholder="+57 300 000 0000"
+          class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+        />
+      </label>
+    </div>
+
+    <div class="flex justify-end">
+      <app-ui-button variant="primary" size="sm" (click)="add()">
+        + Agregar referencia
+      </app-ui-button>
+    </div>
+
+    @if (items().length > 0) {
+      <ul class="space-y-2 border-t border-slate-100 pt-3">
+        @for (item of items(); track item.id) {
+          <li class="flex items-start justify-between gap-2 p-3 bg-slate-50 rounded-lg">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-slate-900 truncate">{{ item.name }}</p>
+              <p class="text-xs text-slate-600 line-clamp-2">
+                {{ item.position }}@if (item.company) {
+                  <span> · {{ item.company }}</span>
+                }
+              </p>
+              @if (item.relationship || item.email || item.phone) {
+                <p class="text-xs text-slate-500 line-clamp-2 mt-0.5">
+                  {{ item.relationship }}@if (item.email) {
+                    <span> · {{ item.email }}</span>
+                  }@if (item.phone) {
+                    <span> · {{ item.phone }}</span>
+                  }
+                </p>
+              }
+            </div>
+            <button
+              type="button"
+              (click)="remove(item.id)"
+              class="text-xs text-red-600 hover:text-red-700 shrink-0"
+            >
+              Quitar
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  }
+</div>

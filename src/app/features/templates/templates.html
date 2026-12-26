@@ -1,0 +1,232 @@
+<app-shell>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    
+    <header class="max-w-3xl mb-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary-600 mb-2">
+        Galería de plantillas
+      </p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-4">
+        Elige el diseño de tu
+        <span class="text-primary-700">hoja de vida</span>
+      </h1>
+      <p class="text-lg text-slate-600">
+        Cada plantilla es totalmente editable: cambia el contenido en el editor y la vista previa
+        se actualiza al instante. Todas están optimizadas para ATS.
+      </p>
+    </header>
+
+    
+    <div
+      class="sticky top-16 z-20 mb-8 rounded-2xl bg-white/95 backdrop-blur-md ring-1 ring-slate-200 shadow-sm p-4"
+    >
+      <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+        <div
+          class="flex flex-1 items-center gap-2 rounded-xl bg-slate-50 px-4 ring-1 ring-slate-200 focus-within:ring-2 focus-within:ring-primary-500"
+        >
+          <svg
+            class="w-5 h-5 text-slate-400 flex-shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+            />
+          </svg>
+          <input
+            type="search"
+            name="q"
+            [value]="query()"
+            (input)="onQuery($event)"
+            aria-label="Buscar plantillas"
+            placeholder="Busca por nombre, estilo o característica…"
+            class="flex-1 min-w-0 bg-transparent py-3 text-slate-900 placeholder:text-slate-400 focus:outline-none"
+          />
+          @if (query()) {
+            <button
+              type="button"
+              (click)="clearFilters()"
+              title="Limpiar búsqueda"
+              class="p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          }
+        </div>
+
+        <span class="text-sm text-slate-500 whitespace-nowrap">
+          {{ filtered().length }}
+          {{ filtered().length === 1 ? 'plantilla' : 'plantillas' }}
+        </span>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1">
+          Filtrar
+        </span>
+        <button
+          type="button"
+          (click)="selectAll()"
+          class="px-3 py-1.5 rounded-full text-sm font-medium transition-colors"
+          [class]="chipClass(activeTag() === null)"
+        >
+          Todas
+        </button>
+        @for (tag of tags; track tag) {
+          <button
+            type="button"
+            (click)="toggleTag(tag)"
+            class="px-3 py-1.5 rounded-full text-sm font-medium transition-colors"
+            [class]="chipClass(activeTag() === tag)"
+          >
+            {{ tag }}
+          </button>
+        }
+      </div>
+    </div>
+
+    
+    @if (filtered().length) {
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (tpl of filtered(); track tpl.id) {
+          <article
+            class="group relative bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 ring-1 ring-slate-200 overflow-hidden flex flex-col"
+            [class.ring-2]="selected() === tpl.id"
+            [class.ring-primary-500]="selected() === tpl.id"
+            [class.shadow-lg]="selected() === tpl.id"
+          >
+            
+            <div class="relative aspect-[7/9] overflow-hidden bg-slate-50">
+              <div
+                class="absolute inset-0 bg-gradient-to-br opacity-10 group-hover:opacity-20 transition-opacity"
+                [class]="accentFor(tpl.id)"
+              ></div>
+              <div
+                class="relative w-full h-full p-4 flex items-center justify-center"
+                [innerHTML]="tpl.thumbnail"
+              ></div>
+
+              
+              @if (selected() === tpl.id) {
+                <div
+                  class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-600 text-white text-xs font-semibold shadow-md"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="3"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  Seleccionada
+                </div>
+              }
+            </div>
+
+            
+            <div class="flex flex-col flex-1 p-5">
+              <h3 class="text-lg font-semibold text-slate-900 mb-1.5">{{ tpl.label }}</h3>
+              <p class="text-sm text-slate-600 flex-1 mb-4 leading-relaxed">
+                {{ tpl.description }}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                @for (tag of tpl.tags; track tag) {
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-50 text-primary-700">
+                    {{ tag }}
+                  </span>
+                }
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  (click)="selectTemplate(tpl.id)"
+                  class="flex-1 inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors"
+                >
+                  Vista previa
+                </button>
+                <app-ui-button
+                  variant="primary"
+                  size="sm"
+                  class="flex-1"
+                  (click)="useTemplate(tpl.id)"
+                >
+                  Usar plantilla
+                </app-ui-button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div
+        class="text-center py-16 px-6 rounded-2xl bg-white ring-1 ring-slate-200 border border-dashed border-slate-300"
+      >
+        <svg
+          class="w-12 h-12 mx-auto mb-4 text-slate-300"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"
+          />
+        </svg>
+        <h3 class="text-lg font-semibold text-slate-900 mb-1">Sin resultados</h3>
+        <p class="text-sm text-slate-600 mb-5">
+          Ninguna plantilla coincide con «{{ query() }}».
+        </p>
+        <button
+          type="button"
+          (click)="clearFilters()"
+          class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-semibold bg-primary-600 text-white hover:bg-primary-700 transition-colors"
+        >
+          Limpiar filtros
+        </button>
+      </div>
+    }
+
+    
+    <div
+      class="mt-12 rounded-2xl bg-gradient-to-br from-slate-50 to-primary-50/60 ring-1 ring-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+    >
+      <div>
+        <h3 class="text-lg font-semibold text-slate-900">¿No encuentras lo que buscas?</h3>
+        <p class="text-sm text-slate-600 mt-1">
+          Empieza con cualquiera y cambia de plantilla en cualquier momento desde el editor.
+        </p>
+      </div>
+      <a
+        routerLink="/cv"
+        class="inline-flex items-center gap-2 text-sm font-medium text-primary-700 hover:text-primary-900"
+      >
+        Ir al editor
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M13 7l5 5m0 0l-5 5m5-5H6"
+          />
+        </svg>
+      </a>
+    </div>
+  </div>
+</app-shell>

@@ -1,0 +1,295 @@
+<div class="bg-slate-800 relative text-slate-100">
+  
+  <div class="overflow-hidden">
+  <div class="grid grid-cols-1 md:grid-cols-[36%_1fr] relative min-h-screen">
+    
+    <div
+      class="absolute -bottom-12 -left-12 w-44 h-44 rounded-full bg-orange-500 opacity-90 pointer-events-none hidden md:block"
+      aria-hidden="true"
+    ></div>
+
+    
+    <aside class="relative px-6 py-8 space-y-6 z-10">
+      
+      <div class="flex justify-center mb-2">
+        @if (safeImageUrl(info().profileImage); as photoUrl) {
+          <img
+            [src]="photoUrl"
+            alt="Foto de perfil"
+            class="w-32 h-32 rounded-full object-cover ring-4 ring-white"
+            crossorigin="anonymous"
+          />
+        } @else {
+          <div
+            class="w-32 h-32 rounded-full bg-slate-100 ring-4 ring-white flex items-center justify-center text-3xl font-bold text-slate-700"
+          >
+            {{ initials() }}
+          </div>
+        }
+      </div>
+
+      
+      <div class="bg-blue-600 px-4 py-2 rounded-full inline-block">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-white">Contacto</h2>
+      </div>
+      <ul class="space-y-2 text-xs text-slate-200 mt-3">
+        @if (info().phone) {
+          <li class="flex items-start gap-2">
+            <span class="text-blue-300 shrink-0">☎</span>
+            <span class="break-all">{{ info().phone }}</span>
+          </li>
+        }
+        @if (info().email) {
+          <li class="flex items-start gap-2">
+            <span class="text-blue-300 shrink-0">✉</span>
+            <span class="break-all">{{ info().email }}</span>
+          </li>
+        }
+        @if (info().city || info().country) {
+          <li class="flex items-start gap-2">
+            <span class="text-blue-300 shrink-0">⌖</span>
+            <span>{{ joinNonEmpty([info().city, info().country]) }}</span>
+          </li>
+        }
+        @if (info().linkedin) {
+          <li class="flex items-start gap-2">
+            <span class="text-blue-300 shrink-0">in</span>
+            <span class="break-all">{{ info().linkedin }}</span>
+          </li>
+        }
+      </ul>
+
+      
+      @if (enabled().skills && skills().length > 0) {
+        <div class="bg-blue-600 px-4 py-2 rounded-full inline-block mt-2">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white">Habilidades</h2>
+        </div>
+        <ul class="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-100 mt-3">
+          @for (skill of skills(); track skill.id) {
+            <li class="flex items-start gap-1.5">
+              <span class="text-blue-300 shrink-0">●</span>
+              <span>{{ skill.name }}</span>
+            </li>
+          }
+        </ul>
+      }
+
+      
+      @if (enabled().languages && languages().length > 0) {
+        <div class="bg-blue-600 px-4 py-2 rounded-full inline-block mt-2">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white">Idiomas</h2>
+        </div>
+        <ul class="flex flex-wrap gap-3 text-xs text-slate-100 mt-3">
+          @for (lang of languages(); track lang.id) {
+            <li class="flex items-start gap-1.5">
+              <span class="text-blue-300 shrink-0">●</span>
+              <span>{{ lang.name }}</span>
+            </li>
+          }
+        </ul>
+      }
+
+      
+      @if (info().portfolio) {
+        <div class="bg-orange-500 px-4 py-2 rounded-full inline-block mt-2">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-white">Sitio web</h2>
+        </div>
+        <p class="text-xs text-slate-100 mt-3 break-all">{{ info().portfolio }}</p>
+      }
+    </aside>
+
+    
+    <main class="relative px-6 md:px-8 py-8 space-y-6 z-10">
+      
+      <header>
+        <h1 class="text-4xl md:text-5xl font-extrabold uppercase leading-none tracking-tight">
+          {{ fullName() }}
+        </h1>
+        @if (info().profession) {
+          <p class="text-base text-slate-300 mt-3 uppercase tracking-[0.2em] text-sm font-semibold">
+            {{ info().profession }}
+          </p>
+        }
+      </header>
+
+      @if (isEmpty()) {
+        <div class="text-center py-12 text-slate-400">
+          <svg class="mx-auto h-12 w-12 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            />
+          </svg>
+          <p class="text-sm font-medium">Tu hoja de vida se verá aquí</p>
+          <p class="text-xs mt-1">Llena los formularios y se reflejarán automáticamente.</p>
+        </div>
+      }
+
+      
+      @if (summary()) {
+        <section>
+          <div class="bg-blue-600 px-4 py-2 rounded-full inline-block mb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-white">Sobre mí</h2>
+          </div>
+          <p class="text-sm leading-relaxed text-slate-100 whitespace-pre-line">{{ summary() }}</p>
+        </section>
+      }
+
+      
+      @if (experiences().length > 0) {
+        <section>
+          <div class="bg-orange-500 px-4 py-2 rounded-full inline-block mb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-white">Experiencia</h2>
+          </div>
+          <ul class="space-y-5">
+            @for (exp of experiences(); track exp.id) {
+              <li>
+                <div class="flex flex-wrap items-baseline gap-2">
+                  <span class="text-xs font-bold text-orange-300 shrink-0">
+                    {{ yearOnly(exp.startDate) }}
+                  </span>
+                  <h3 class="font-bold text-white text-base">
+                    {{ exp.position }}
+                    <span class="text-slate-400 font-normal"> · {{ exp.company }}</span>
+                  </h3>
+                </div>
+                <p class="text-xs text-slate-400">{{ exp.location }}</p>
+                @if (exp.description) {
+                  <p class="text-sm text-slate-200 mt-1 whitespace-pre-line leading-relaxed">
+                    {{ exp.description }}
+                  </p>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      
+      @if (educations().length > 0) {
+        <section>
+          <div class="bg-orange-500 px-4 py-2 rounded-full inline-block mb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-white">Educación</h2>
+          </div>
+          <ul class="space-y-3">
+            @for (edu of educations(); track edu.id) {
+              <li>
+                <div class="flex flex-wrap items-baseline gap-2">
+                  <span class="text-xs font-bold text-orange-300 shrink-0">
+                    {{ yearOnly(edu.startDate) }}
+                  </span>
+                  <h3 class="font-bold text-white text-base">
+                    {{ edu.degree }}
+                    <span class="text-slate-400 font-normal"> · {{ edu.field }}</span>
+                  </h3>
+                </div>
+                <p class="text-xs text-slate-400">{{ edu.institution }}</p>
+                @if (edu.description) {
+                  <p class="text-sm text-slate-200 mt-1 whitespace-pre-line">
+                    {{ edu.description }}
+                  </p>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      
+      @if (enabled().projects && projects().length > 0) {
+        <section>
+          <div class="bg-blue-600 px-4 py-2 rounded-full inline-block mb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-white">Proyectos</h2>
+          </div>
+          <ul class="space-y-3">
+            @for (proj of projects(); track proj.id) {
+              <li>
+                <h3 class="font-bold text-white">{{ proj.name }}</h3>
+                @if (proj.url) {
+                  <p class="text-xs text-blue-300">{{ proj.url }}</p>
+                }
+                @if (proj.description) {
+                  <p class="text-sm text-slate-200 mt-1 whitespace-pre-line">{{ proj.description }}</p>
+                }
+                @if (proj.technologies.length > 0) {
+                  <p class="text-xs text-slate-400 mt-1">
+                    {{ proj.technologies.join(' · ') }}
+                  </p>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      
+      @if (enabled().references && references().length > 0) {
+        <section>
+          <div class="bg-orange-500 px-4 py-2 rounded-full inline-block mb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-white">Referencias</h2>
+          </div>
+          <ul class="space-y-3">
+            @for (ref of references(); track ref.id) {
+              <li>
+                <h3 class="font-bold text-white">{{ ref.name }}</h3>
+                @if (ref.position || ref.company) {
+                  <p class="text-sm text-slate-200 mt-1">
+                    @if (ref.position) {
+                      <span>{{ ref.position }}</span>
+                    }@if (ref.company) {
+                      <span class="text-slate-400">{{ ref.position ? ' · ' : '' }}{{ ref.company }}</span>
+                    }
+                  </p>
+                }
+                @if (ref.relationship || ref.email || ref.phone) {
+                  <p class="text-xs text-slate-400 mt-1">
+                    @if (ref.relationship) {
+                      <span>{{ ref.relationship }}</span>
+                    }@if (ref.email) {
+                      <span>{{ ref.relationship ? ' · ' : '' }}{{ ref.email }}</span>
+                    }@if (ref.phone) {
+                      <span>{{ ref.relationship || ref.email ? ' · ' : '' }}{{ ref.phone }}</span>
+                    }
+                  </p>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      
+      @if (enabled().certifications && certifications().length > 0) {
+        <section>
+          <div class="bg-blue-600 px-4 py-2 rounded-full inline-block mb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-white">Certificaciones</h2>
+          </div>
+          <ul class="space-y-3">
+            @for (cert of certifications(); track cert.id) {
+              <li>
+                <p class="font-bold text-white">{{ cert.name }}</p>
+                @if (cert.issuer || cert.date) {
+                  <p class="text-sm text-slate-200 mt-1">
+                    {{ cert.issuer }}@if (cert.date) {
+                      <span>{{ cert.issuer ? ' · ' : '' }}{{ formatCertificationDate(cert.date) }}</span>
+                    }
+                  </p>
+                }
+                @if (cert.credentialId || cert.url) {
+                  <p class="text-xs text-slate-400 mt-1">
+                    {{ cert.credentialId }}@if (cert.url) {
+                      <span>{{ cert.credentialId ? ' · ' : '' }}{{ cert.url }}</span>
+                    }
+                  </p>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </main>
+  </div>
+  </div>
+</div>

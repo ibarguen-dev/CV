@@ -1,0 +1,323 @@
+<div class="bg-white">
+  
+  <div class="grid grid-cols-1 md:grid-cols-[280px_1fr] min-h-screen">
+    
+    <aside class="bg-indigo-950 text-slate-100 px-6 py-8 space-y-6">
+      
+      <div class="flex justify-center">
+        @if (safeImageUrl(info().profileImage); as photoUrl) {
+          <img
+            [src]="photoUrl"
+            alt="Foto de perfil"
+            class="w-24 h-24 rounded-full object-cover ring-2 ring-violet-500/40"
+            crossorigin="anonymous"
+          />
+        } @else {
+          <div
+            class="w-24 h-24 rounded-full bg-gradient-to-br from-violet-600 to-indigo-500 flex items-center justify-center text-3xl font-bold text-white"
+          >
+            {{ initials() }}
+          </div>
+        }
+      </div>
+
+      
+      <div class="text-center">
+        <h1 class="text-xl font-bold text-white leading-tight">{{ fullName() }}</h1>
+        @if (info().profession) {
+          <p class="text-sm text-violet-300 mt-1">{{ info().profession }}</p>
+        }
+      </div>
+
+      
+      <section>
+        <h2 class="text-xs font-bold uppercase tracking-widest text-violet-400 mb-3">Contacto</h2>
+        <ul class="space-y-2">
+          @if (info().email) {
+            <li class="flex items-start gap-2 text-sm text-slate-200">
+              <span class="text-violet-300 shrink-0">@</span>
+              <a [href]="safeUrl('mailto:' + info().email)" class="break-all hover:text-white">
+                {{ info().email }}
+              </a>
+            </li>
+          }
+          @if (info().phone) {
+            <li class="flex items-start gap-2 text-sm text-slate-200">
+              <span class="text-violet-300 shrink-0">☎</span>
+              <span class="break-all">{{ info().phone }}</span>
+            </li>
+          }
+          @if (location()) {
+            <li class="flex items-start gap-2 text-sm text-slate-200">
+              <span class="text-violet-300 shrink-0">⌖</span>
+              <span>{{ location() }}</span>
+            </li>
+          }
+          @if (info().linkedin) {
+            <li class="flex items-start gap-2 text-sm text-slate-200">
+              <span class="text-violet-300 shrink-0">in</span>
+              <a [href]="safeUrl(info().linkedin)" class="break-all hover:text-white">
+                {{ info().linkedin }}
+              </a>
+            </li>
+          }
+          @if (info().portfolio) {
+            <li class="flex items-start gap-2 text-sm text-slate-200">
+              <span class="text-violet-300 shrink-0">↗</span>
+              <a [href]="safeUrl(info().portfolio)" class="break-all hover:text-white">
+                {{ info().portfolio }}
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+
+      
+      @if (enabled().skills && skills().length > 0) {
+        <section>
+          <h2 class="text-xs font-bold uppercase tracking-widest text-violet-400 mb-3">
+            Habilidades
+          </h2>
+          <ul class="flex flex-wrap gap-1.5">
+            @for (skill of skills(); track skill.id) {
+              <li
+                class="inline-flex items-center px-2.5 py-1 rounded-full bg-white/10 text-violet-200 text-xs font-medium"
+              >
+                {{ skill.name }}
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      
+      @if (enabled().languages && languages().length > 0) {
+        <section>
+          <h2 class="text-xs font-bold uppercase tracking-widest text-violet-400 mb-3">Idiomas</h2>
+          <ul class="space-y-2">
+            @for (lang of languages(); track lang.id) {
+              <li class="text-sm">
+                <span class="font-semibold text-white">{{ lang.name }}</span>
+                @if (lang.level) {
+                  <span class="text-xs text-violet-300"> · {{ lang.level }}</span>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </aside>
+
+    
+    <main class="px-8 py-8 bg-white">
+      @if (isEmpty()) {
+        <div class="text-center py-12 text-slate-400">
+          <svg class="mx-auto h-16 w-16 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            />
+          </svg>
+          <p class="text-base font-medium">Tu hoja de vida se verá aquí</p>
+          <p class="text-sm mt-1">Llena los formularios a la izquierda y se reflejarán automáticamente.</p>
+        </div>
+      }
+
+      
+      @if (summary()) {
+        <section class="mb-8">
+          <h2
+            class="inline-block rounded-full bg-violet-600 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-white mb-4"
+          >
+            Perfil
+          </h2>
+          <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">{{ summary() }}</p>
+        </section>
+      }
+
+      
+      @if (experiences().length > 0) {
+        <section class="mb-8">
+          <h2
+            class="inline-block rounded-full bg-violet-600 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-white mb-4"
+          >
+            Experiencia
+          </h2>
+          <ul class="space-y-5">
+            @for (exp of experiences(); track exp.id) {
+              <li class="border-l-2 border-violet-200 pl-4">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-semibold text-slate-900">{{ exp.position }}</h3>
+                  <span class="text-xs text-slate-500">
+                    {{ formatPeriod(exp.startDate, exp.endDate, exp.isCurrentRole) }}
+                  </span>
+                </div>
+                <p class="text-sm font-medium text-violet-700 mt-1">{{ exp.company }}</p>
+                @if (exp.location) {
+                  <p class="text-xs text-slate-500">{{ exp.location }}</p>
+                }
+                @if (exp.description) {
+                  <p class="text-sm text-slate-700 mt-1.5 whitespace-pre-line leading-relaxed">
+                    {{ exp.description }}
+                  </p>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      
+      @if (educations().length > 0) {
+        <section class="mb-8">
+          <h2
+            class="inline-block rounded-full bg-violet-600 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-white mb-4"
+          >
+            Educación
+          </h2>
+          <ul class="space-y-4">
+            @for (edu of educations(); track edu.id) {
+              <li>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-semibold text-slate-900">
+                    {{ edu.degree }}<span class="font-normal text-slate-500"> · {{ edu.field }}</span>
+                  </h3>
+                  <span class="text-xs text-slate-500">
+                    {{ formatPeriod(edu.startDate, edu.endDate, edu.isCurrent) }}
+                  </span>
+                </div>
+                <p class="text-sm text-violet-700 mt-1">{{ edu.institution }}</p>
+                @if (edu.location) {
+                  <p class="text-xs text-slate-500">{{ edu.location }}</p>
+                }
+                @if (edu.description) {
+                  <p class="text-sm text-slate-700 mt-1 whitespace-pre-line">{{ edu.description }}</p>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      
+      @if (enabled().projects && projects().length > 0) {
+        <section class="mb-8">
+          <h2
+            class="inline-block rounded-full bg-violet-600 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-white mb-4"
+          >
+            Proyectos
+          </h2>
+          <ul class="space-y-4">
+            @for (proj of projects(); track proj.id) {
+              <li class="border border-slate-200 rounded-lg p-4">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-semibold text-slate-900">{{ proj.name }}</h3>
+                  <span class="text-xs text-slate-500">
+                    {{ formatPeriod(proj.startDate, proj.endDate, false) }}
+                  </span>
+                </div>
+                @if (proj.description) {
+                  <p class="text-sm text-slate-700 mt-1 whitespace-pre-line leading-relaxed">
+                    {{ proj.description }}
+                  </p>
+                }
+                @if (proj.technologies.length > 0) {
+                  <ul class="flex flex-wrap gap-1.5 mt-2">
+                    @for (tech of proj.technologies; track tech) {
+                      <li
+                        class="inline-flex items-center px-2 py-0.5 rounded-full bg-violet-200/40 text-violet-700 text-xs font-medium"
+                      >
+                        {{ tech }}
+                      </li>
+                    }
+                  </ul>
+                }
+                @if (proj.url || proj.github) {
+                  <p class="text-xs text-violet-700 mt-2 break-all">
+                    @if (proj.url) {
+                      <a [href]="safeUrl(proj.url)" class="underline">{{ proj.url }}</a>
+                    }
+                    @if (proj.url && proj.github) {
+                      <span class="text-slate-400"> · </span>
+                    }
+                    @if (proj.github) {
+                      <a [href]="safeUrl(proj.github)" class="underline">{{ proj.github }}</a>
+                    }
+                  </p>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      
+      @if (enabled().references && references().length > 0) {
+        <section class="mb-8">
+          <h2
+            class="inline-block rounded-full bg-violet-600 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-white mb-4"
+          >
+            Referencias
+          </h2>
+          <ul class="space-y-4">
+            @for (ref of references(); track ref.id) {
+              <li class="border-l-2 border-violet-200 pl-4">
+                <h3 class="font-semibold text-slate-900">{{ ref.name }}</h3>
+                <p class="text-sm text-slate-700 mt-1">
+                  {{ ref.position }}@if (ref.company) {
+                    <span class="font-medium text-violet-700"> · {{ ref.company }}</span>
+                  }
+                </p>
+                @if (ref.relationship || ref.email || ref.phone) {
+                  <p class="text-xs text-slate-500 mt-1">
+                    {{ ref.relationship }}@if (ref.email) {
+                      <span> · {{ ref.email }}</span>
+                    }@if (ref.phone) {
+                      <span> · {{ ref.phone }}</span>
+                    }
+                  </p>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      
+      @if (enabled().certifications && certifications().length > 0) {
+        <section class="mb-8">
+          <h2
+            class="inline-block rounded-full bg-violet-600 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-white mb-4"
+          >
+            Certificaciones
+          </h2>
+          <ul class="space-y-4">
+            @for (cert of certifications(); track cert.id) {
+              <li class="border-l-2 border-violet-200 pl-4">
+                <h3 class="font-semibold text-slate-900">{{ cert.name }}</h3>
+                <p class="text-sm text-slate-700 mt-1">
+                  <span class="font-medium text-violet-700">{{ cert.issuer }}</span>@if (cert.date) {
+                    <span> · {{ formatCertificationDate(cert.date) }}</span>
+                  }
+                </p>
+                @if (cert.credentialId || cert.url) {
+                  <p class="text-xs text-slate-500 mt-1 break-all">
+                    {{ cert.credentialId }}@if (cert.credentialId && cert.url) {
+                      <span> · </span>
+                    }@if (cert.url) {
+                      <a [href]="safeUrl(cert.url)" class="text-violet-700 underline">
+                        {{ cert.url }}
+                      </a>
+                    }
+                  </p>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </main>
+  </div>
+</div>

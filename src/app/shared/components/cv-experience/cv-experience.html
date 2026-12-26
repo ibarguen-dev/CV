@@ -1,0 +1,130 @@
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h3 class="text-base font-semibold text-slate-900">Experiencia</h3>
+    @if (isComplete()) {
+      <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">
+        ✓ {{ items().length }} agregada(s)
+      </span>
+    }
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Empresa</span>
+      <input
+        type="text"
+        [ngModel]="draft().company"
+        (ngModelChange)="update('company', $event)"
+        name="company"
+        placeholder="Acme S.A."
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Cargo</span>
+      <input
+        type="text"
+        [ngModel]="draft().position"
+        (ngModelChange)="update('position', $event)"
+        name="position"
+        placeholder="Desarrolladora Senior"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1 sm:col-span-2">
+      <span class="text-xs font-medium text-slate-600">Ubicación</span>
+      <input
+        type="text"
+        [ngModel]="draft().location"
+        (ngModelChange)="update('location', $event)"
+        name="location"
+        placeholder="Remoto / Bogotá"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Fecha de inicio</span>
+      <input
+        type="month"
+        [ngModel]="draft().startDate"
+        (ngModelChange)="update('startDate', $event)"
+        name="startDate"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Fecha de fin</span>
+      <input
+        type="month"
+        [ngModel]="draft().endDate"
+        (ngModelChange)="update('endDate', $event)"
+        name="endDate"
+        [disabled]="draft().isCurrentRole"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-slate-100 disabled:cursor-not-allowed"
+      />
+    </label>
+    <label class="flex items-center gap-2 sm:col-span-2">
+      <input
+        type="checkbox"
+        [ngModel]="draft().isCurrentRole"
+        (ngModelChange)="update('isCurrentRole', $event)"
+        name="isCurrentRole"
+        class="rounded border-slate-300"
+      />
+      <span class="text-xs text-slate-700">Trabajo actualmente aquí</span>
+    </label>
+    <label class="flex flex-col gap-1 sm:col-span-2">
+      <span class="text-xs font-medium text-slate-600">Descripción</span>
+      <textarea
+        rows="3"
+        [ngModel]="draft().description"
+        (ngModelChange)="update('description', $event)"
+        name="description"
+        placeholder="Logros y responsabilidades principales..."
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+      ></textarea>
+      <app-ai-assistant
+        feature="improve-experience"
+        [request]="aiRequest()"
+        [originalText]="draft().description"
+        buttonLabel="Mejorar descripción con IA"
+        (applied)="applySuggestion($event)"
+      />
+    </label>
+  </div>
+
+  <div class="flex justify-end">
+    <app-ui-button variant="primary" size="sm" (click)="add()">
+      + Agregar experiencia
+    </app-ui-button>
+  </div>
+
+  @if (items().length > 0) {
+    <ul class="space-y-2 border-t border-slate-100 pt-3">
+      @for (item of items(); track item.id) {
+        <li class="flex items-start justify-between gap-2 p-3 bg-slate-50 rounded-lg">
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-slate-900 truncate">
+              {{ item.position }} · {{ item.company }}
+            </p>
+            <p class="text-xs text-slate-600 truncate">
+              @if (period(item); as span) {
+                {{ span }}
+              }
+              @if (item.location) {
+                <span> · {{ item.location }}</span>
+              }
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="remove(item.id)"
+            class="text-xs text-red-600 hover:text-red-700 shrink-0"
+          >
+            Quitar
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,100 @@
+<div class="min-h-screen flex flex-col bg-slate-50/60 print:bg-white">
+  
+  <nav
+    class="print-hide sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center gap-2">
+          
+          <a routerLink="/" class="flex items-center gap-2.5 group">
+            <span
+              class="w-9 h-9 bg-gradient-to-br from-primary-600 to-accent-400 rounded-xl flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow"
+            >
+              <img src="/favicon.svg" alt="Hermes CV" class="" />
+            </span>
+            <span class="text-lg font-bold text-slate-900 tracking-tight whitespace-nowrap">
+              Hermes CV
+            </span>
+          </a>
+          <div class="hidden sm:ml-6 sm:flex sm:items-center sm:gap-1">
+            <a
+              routerLink="/cv"
+              routerLinkActive="bg-slate-100 text-slate-900"
+              class="text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-3 py-2 rounded-lg text-sm font-medium transition-colors"
+            >
+              Editor
+            </a>
+            <a
+              routerLink="/templates"
+              routerLinkActive="bg-slate-100 text-slate-900"
+              class="text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-3 py-2 rounded-lg text-sm font-medium transition-colors inline-flex items-center gap-1.5"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"
+                />
+              </svg>
+              Plantillas
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  
+  <main class="flex-1">
+    <ng-content />
+  </main>
+
+  
+  <footer class="print-hide bg-white border-t border-slate-200 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <span
+            class="w-7 h-7 bg-gradient-to-br from-primary-600 to-accent-400 rounded-lg flex items-center justify-center"
+          >
+            <svg
+              class="w-4 h-4 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              stroke-width="2.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
+          </span>
+          <span class="font-semibold text-slate-900">Hermes CV</span>
+          <span class="text-slate-300">·</span>
+          <span class="text-sm text-slate-500">© 2026</span>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-5 text-sm">
+          <span class="text-slate-500"> Construye hojas de vida profesionales en minutos. </span>
+          <nav class="flex items-center gap-4" aria-label="Enlaces legales">
+            <a
+              routerLink="/politica-de-privacidad"
+              class="text-slate-500 hover:text-primary-700 transition-colors"
+            >
+              Privacidad
+            </a>
+            <a
+              routerLink="/terminos-y-condiciones"
+              class="text-slate-500 hover:text-primary-700 transition-colors"
+            >
+              Términos
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,117 @@
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h3 class="text-base font-semibold text-slate-900">Idiomas</h3>
+    @if (isEnabled()) {
+      <div class="flex items-center gap-2">
+        @if (items().length > 0) {
+          <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">
+            ✓ {{ items().length }} agregado(s)
+          </span>
+        }
+        <button
+          type="button"
+          (click)="toggle()"
+          class="text-xs text-slate-400 hover:text-red-600 transition-colors"
+        >
+          Desactivar sección
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (!isEnabled()) {
+    <div
+      class="flex flex-col items-center justify-center gap-3 py-6 px-4 bg-slate-50 border border-dashed border-slate-300 rounded-lg text-center"
+    >
+      <div
+        class="w-10 h-10 rounded-full bg-primary-50 flex items-center justify-center text-primary-600"
+        aria-hidden="true"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.681 8.07 15.32 2 18"
+          />
+        </svg>
+      </div>
+      <div>
+        <p class="text-sm font-medium text-slate-700">Sección opcional</p>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Añade los idiomas que hablas junto con tu nivel (A1–C2 o nativo).
+        </p>
+      </div>
+      <button
+        type="button"
+        (click)="toggle()"
+        class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 4v16m8-8H4"
+          />
+        </svg>
+        Agregar idiomas
+      </button>
+    </div>
+  } @else {
+    <div class="flex gap-2 items-end">
+      <label class="flex flex-col gap-1 flex-1">
+        <span class="text-xs font-medium text-slate-600">Idioma</span>
+        <input
+          type="text"
+          [ngModel]="draftName()"
+          (ngModelChange)="draftName.set($event)"
+          (keyup.enter)="add()"
+          name="langName"
+          placeholder="Inglés"
+          class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+        />
+      </label>
+      <label class="flex flex-col gap-1 w-28">
+        <span class="text-xs font-medium text-slate-600">Nivel</span>
+        <select
+          [ngModel]="draftLevel()"
+          (ngModelChange)="draftLevel.set($event)"
+          name="langLevel"
+          class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+        >
+          @for (level of levels; track level) {
+            <option [value]="level">{{ level }}</option>
+          }
+        </select>
+      </label>
+      <button
+        type="button"
+        (click)="add()"
+        class="px-3 py-2 text-sm bg-primary-600 text-white rounded-lg hover:bg-primary-700"
+      >
+        + Agregar
+      </button>
+    </div>
+
+    @if (items().length > 0) {
+      <ul class="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+        @for (item of items(); track item.id) {
+          <li
+            class="inline-flex items-center gap-2 px-3 py-1 bg-slate-50 rounded-full text-sm"
+          >
+            <span class="font-medium text-slate-900">{{ item.name }}</span>
+            <span class="text-xs text-slate-500">({{ item.level }})</span>
+            <button
+              type="button"
+              (click)="remove(item.id)"
+              class="text-slate-400 hover:text-red-600"
+            >
+              ×
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  }
+</div>

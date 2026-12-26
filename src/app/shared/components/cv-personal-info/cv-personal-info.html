@@ -1,0 +1,165 @@
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h3 class="text-base font-semibold text-slate-900">Información personal</h3>
+    @if (isComplete()) {
+      <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">
+        ✓ Completo
+      </span>
+    }
+  </div>
+
+  
+  <div class="flex items-center gap-4 p-3 border border-dashed border-slate-300 rounded-lg bg-slate-50">
+    @if (safeImageUrl(info().profileImage); as photoUrl) {
+      <img
+        [src]="photoUrl"
+        alt="Foto de perfil"
+        class="w-16 h-16 rounded-full object-cover border border-slate-300 shadow-sm"
+      />
+    } @else {
+      <div
+        class="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 text-xs"
+      >
+        Sin foto
+      </div>
+    }
+    <div class="flex-1 min-w-0">
+      <label class="block">
+        <span class="text-xs font-medium text-slate-600">Foto de perfil (opcional)</span>
+        <input
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          [disabled]="uploading()"
+          (change)="onImageSelected($event)"
+          class="mt-1 block w-full text-sm text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        />
+      </label>
+      @if (uploading()) {
+        <p class="mt-1 text-xs text-slate-500 inline-flex items-center gap-1.5">
+          <svg class="w-3 h-3 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          Optimizando imagen…
+        </p>
+      } @else if (safeImageUrl(info().profileImage)) {
+        <button
+          type="button"
+          (click)="removeImage()"
+          class="mt-1 text-xs text-red-600 hover:text-red-800 hover:underline"
+        >
+          Quitar imagen
+        </button>
+      } @else {
+        <p class="mt-1 text-xs text-slate-500">
+          PNG/JPG/WebP, máximo 2 MB. Se optimiza y se guarda en tu navegador.
+        </p>
+      }
+      @if (imageError(); as msg) {
+        <p class="mt-1 text-xs text-red-600">{{ msg }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Nombre</span>
+      <input
+        type="text"
+        [ngModel]="info().firstName"
+        (ngModelChange)="update('firstName', $event)"
+        name="firstName"
+        placeholder="María"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Apellido</span>
+      <input
+        type="text"
+        [ngModel]="info().lastName"
+        (ngModelChange)="update('lastName', $event)"
+        name="lastName"
+        placeholder="García"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1 sm:col-span-2">
+      <span class="text-xs font-medium text-slate-600">Profesión</span>
+      <input
+        type="text"
+        [ngModel]="info().profession"
+        (ngModelChange)="update('profession', $event)"
+        name="profession"
+        placeholder="Desarrolladora Full Stack"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Email</span>
+      <input
+        type="email"
+        [ngModel]="info().email"
+        (ngModelChange)="update('email', $event)"
+        name="email"
+        placeholder="maria@correo.com"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Teléfono</span>
+      <input
+        type="tel"
+        [ngModel]="info().phone"
+        (ngModelChange)="update('phone', $event)"
+        name="phone"
+        placeholder="+57 300 000 0000"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Ciudad</span>
+      <input
+        type="text"
+        [ngModel]="info().city"
+        (ngModelChange)="update('city', $event)"
+        name="city"
+        placeholder="Bogotá"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">País</span>
+      <input
+        type="text"
+        [ngModel]="info().country"
+        (ngModelChange)="update('country', $event)"
+        name="country"
+        placeholder="Colombia"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">LinkedIn</span>
+      <input
+        type="url"
+        [ngModel]="info().linkedin"
+        (ngModelChange)="update('linkedin', $event)"
+        name="linkedin"
+        placeholder="linkedin.com/in/maria"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Portafolio</span>
+      <input
+        type="url"
+        [ngModel]="info().portfolio"
+        (ngModelChange)="update('portfolio', $event)"
+        name="portfolio"
+        placeholder="mi-portafolio.dev"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+  </div>
+</div>

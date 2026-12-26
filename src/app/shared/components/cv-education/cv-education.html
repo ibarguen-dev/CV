@@ -1,0 +1,117 @@
+<div class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h3 class="text-base font-semibold text-slate-900">Educación</h3>
+    @if (isComplete()) {
+      <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">
+        ✓ {{ items().length }} agregada(s)
+      </span>
+    }
+  </div>
+
+  
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <label class="flex flex-col gap-1 sm:col-span-2">
+      <span class="text-xs font-medium text-slate-600">Institución</span>
+      <input
+        type="text"
+        [ngModel]="draft().institution"
+        (ngModelChange)="update('institution', $event)"
+        name="institution"
+        placeholder="Universidad Nacional"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Título</span>
+      <input
+        type="text"
+        [ngModel]="draft().degree"
+        (ngModelChange)="update('degree', $event)"
+        name="degree"
+        placeholder="Ingeniero"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Área de estudio</span>
+      <input
+        type="text"
+        [ngModel]="draft().field"
+        (ngModelChange)="update('field', $event)"
+        name="field"
+        placeholder="Sistemas"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Fecha de inicio</span>
+      <input
+        type="month"
+        [ngModel]="draft().startDate"
+        (ngModelChange)="update('startDate', $event)"
+        name="startDate"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs font-medium text-slate-600">Fecha de fin</span>
+      <input
+        type="month"
+        [ngModel]="draft().endDate"
+        (ngModelChange)="update('endDate', $event)"
+        name="endDate"
+        [disabled]="draft().isCurrent"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-slate-100 disabled:cursor-not-allowed"
+      />
+    </label>
+    <label class="flex items-center gap-2 sm:col-span-2">
+      <input
+        type="checkbox"
+        [ngModel]="draft().isCurrent"
+        (ngModelChange)="update('isCurrent', $event)"
+        name="isCurrent"
+        class="rounded border-slate-300"
+      />
+      <span class="text-xs text-slate-700">Estudio actualmente</span>
+    </label>
+    <label class="flex flex-col gap-1 sm:col-span-2">
+      <span class="text-xs font-medium text-slate-600">Descripción (opcional)</span>
+      <textarea
+        rows="2"
+        [ngModel]="draft().description"
+        (ngModelChange)="update('description', $event)"
+        name="description"
+        class="px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
+      ></textarea>
+    </label>
+  </div>
+
+  <div class="flex justify-end">
+    <app-ui-button variant="primary" size="sm" (click)="add()">
+      + Agregar educación
+    </app-ui-button>
+  </div>
+
+  
+  @if (items().length > 0) {
+    <ul class="space-y-2 border-t border-slate-100 pt-3">
+      @for (item of items(); track item.id) {
+        <li class="flex items-start justify-between gap-2 p-3 bg-slate-50 rounded-lg">
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-slate-900 truncate">
+              {{ item.degree }} · {{ item.field }}
+            </p>
+            <p class="text-xs text-slate-600 truncate">{{ item.institution }}</p>
+          </div>
+          <button
+            type="button"
+            (click)="remove(item.id)"
+            class="text-xs text-red-600 hover:text-red-700 shrink-0"
+          >
+            Quitar
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>
